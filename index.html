@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vidcloze — Turn Any Video into Interactive ESL Exercises</title>
+  <!-- Inline SVG Favicon matching your brand logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23b8ef4a'/%3E%3Cpath d='M10 11H7.5V25H10M26 11H28.5V25H26' stroke='%230f172a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M14.5 13L22.5 18L14.5 23V13Z' fill='%230f172a'/%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #0f172a;
@@ -46,10 +48,20 @@
     }
 
     .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
       font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: -0.5px;
       color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo svg {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
     }
 
     .logo span {
@@ -172,7 +184,14 @@
 
   <div class="container">
     <header>
-      <div class="logo">Vid<span>cloze</span></div>
+      <a href="/" class="logo" aria-label="Vidcloze Home">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://w3.org" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#b8ef4a"/>
+          <path d="M10 11H7.5V25H10M26 11H28.5V25H26" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14.5 13L22.5 18L14.5 23V13Z" fill="#0f172a"/>
+        </svg>
+        <div>Vid<span>cloze</span></div>
+      </a>
       <span class="badge">Coming Soon</span>
     </header>
 
