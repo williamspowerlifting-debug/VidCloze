@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vidcloze — Turn Any Video into Interactive ESL Exercises</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #b8ef4a;
+      --accent-dark: #0f172a;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      width: 100%;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .badge {
+      background: rgba(184, 239, 74, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(184, 239, 74, 0.3);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 0 3rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .waitlist-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 480px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .waitlist-form input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.9rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .waitlist-form input:focus {
+      border-color: var(--accent);
+    }
+
+    .waitlist-form button {
+      padding: 0.9rem 1.75rem;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .waitlist-form button:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .form-note {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">Vid<span>cloze</span></div>
+      <span class="badge">Coming Soon</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Turn Any Video Into Ready-to-Use ESL Exercises in Seconds</h1>
+        <p>
+          Upload videos from your computer, Google Drive, or YouTube. Automatically generate transcripts and build interactive gap-fills, summaries, MCQs, and True/False activities—powered by AI, with full teacher control.
+        </p>
+
+        <form class="waitlist-form" onsubmit="event.preventDefault(); document.getElementById('msg').style.display='block'; this.reset();">
+          <input type="email" placeholder="Enter your teacher email..." required>
+          <button type="submit">Notify Me</button>
+        </form>
+        <p id="msg" class="form-note" style="display: none; color: #b8ef4a;">
+          You're on the list! We'll let you know as soon as Vidcloze launches.
+        </p>
+      </section>
+
+      <section class="features">
+        <div class="card">
+          <h3>Flexible Video Uploads</h3>
+          <p>Import lessons effortlessly from your local computer, Google Drive, or directly via a YouTube link.</p>
+        </div>
+
+        <div class="card">
+          <h3>Auto-Transcripts &amp; Summaries</h3>
+          <p>Get instant, accurate video transcripts and AI-generated summaries that you can freely edit to match your students' level.</p>
+        </div>
+
+        <div class="card">
+          <h3>4 Interactive Exercise Types</h3>
+          <p>Create gap-fills, video summaries, multiple-choice questions (MCQs), and True/False checks from a single video.</p>
+        </div>
+
+        <div class="card">
+          <h3>AI Speed + Teacher Control</h3>
+          <p>Let AI auto-generate gaps and questions in one click, or manually select words, write questions, and customize everything yourself.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Vidcloze. Built for ESL Teachers.
+    </footer>
+  </div>
+
+</body>
+</html>
