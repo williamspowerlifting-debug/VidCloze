@@ -147,53 +147,6 @@
       margin: 0 auto 2.5rem;
     }
 
-    .waitlist-form {
-      display: flex;
-      gap: 0.75rem;
-      max-width: 480px;
-      margin: 0 auto;
-      flex-wrap: wrap;
-    }
-
-    .waitlist-form input {
-      flex: 1;
-      min-width: 240px;
-      padding: 0.9rem 1.2rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
-    }
-
-    .waitlist-form input:focus {
-      border-color: var(--accent);
-    }
-
-    .waitlist-form button {
-      padding: 0.9rem 1.75rem;
-      border-radius: 8px;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-dark);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .waitlist-form button:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    .form-note {
-      margin-top: 0.75rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -251,13 +204,6 @@
           Upload videos from your computer, Google Drive, or YouTube. Automatically generate transcripts and build interactive gap-fills, summaries, MCQs, and True/False activities—powered by AI, with full teacher control.
         </p>
 
-        <form class="waitlist-form" onsubmit="event.preventDefault(); document.getElementById('msg').style.display='block'; this.reset();">
-          <input type="email" placeholder="Enter your teacher email..." required>
-          <button type="submit">Notify Me</button>
-        </form>
-        <p id="msg" class="form-note" style="display: none; color: #b8ef4a;">
-          You're on the list! We'll let you know as soon as Vidcloze launches.
-        </p>
       </section>
 
       <section class="features">
